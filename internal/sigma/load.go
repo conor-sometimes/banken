@@ -164,11 +164,23 @@ func Compile(data []byte) (*Rule, error) {
 	return compile(data, defaultPipeline)
 }
 
+// unmarshalYAML is yaml.Unmarshal with library panics turned into errors.
+// yaml.v3 can panic on malformed input (a null merge key beside a mapping
+// key, for one), and one bad rule file must not take the detector down.
+func unmarshalYAML(data []byte, out any) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("yaml: parser panic: %v", r)
+		}
+	}()
+	return yaml.Unmarshal(data, out)
+}
+
 // compile is Compile with an explicit pipeline, so tests can exercise routing
 // and field aliases against a custom table.
 func compile(data []byte, p *pipeline) (*Rule, error) {
 	var raw rawRule
-	if err := yaml.Unmarshal(data, &raw); err != nil {
+	if err := unmarshalYAML(data, &raw); err != nil {
 		return nil, fmt.Errorf("invalid YAML: %w", err)
 	}
 	if len(raw.Detection) == 0 {
