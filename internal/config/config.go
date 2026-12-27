@@ -9,9 +9,8 @@ import (
 	"os"
 	"time"
 
-	"gopkg.in/yaml.v3"
-
 	"github.com/conor-sometimes/banken/internal/alert"
+	"github.com/conor-sometimes/banken/internal/yamlsafe"
 )
 
 // Config is the whole configuration.
@@ -291,7 +290,7 @@ func Load(path string) (Config, error) {
 		return Config{}, fmt.Errorf("config: read %s: %w", path, err)
 	}
 	cfg := Default()
-	if err := yaml.Unmarshal(data, &cfg); err != nil {
+	if err := yamlsafe.Unmarshal(data, &cfg); err != nil {
 		return Config{}, fmt.Errorf("config: parse %s: %w", path, err)
 	}
 	return cfg, nil

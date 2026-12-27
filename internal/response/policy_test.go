@@ -210,3 +210,10 @@ func TestNeverTouchDevWithShmCarveOut(t *testing.T) {
 		}
 	}
 }
+
+// This input makes yaml.v3 panic; ParsePolicy must return an error instead.
+func TestParsePolicyYAMLPanicIsAnError(t *testing.T) {
+	if _, err := ParsePolicy([]byte("<<:\n? 0:")); err == nil {
+		t.Fatal("ParsePolicy accepted malformed YAML")
+	}
+}

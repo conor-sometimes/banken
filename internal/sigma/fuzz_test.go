@@ -22,6 +22,7 @@ func FuzzSigmaParse(f *testing.F) {
 		"detection:\n  sel: []\n  condition: sel\n",
 		"detection:\n  sel: 5\n  condition: sel\n",
 		"detection:\n  sel:\n    Image|endswith:\n      - [nested]\n  condition: sel\n",
+		"<<:\n? 0:", // yaml.v3 panics: null merge key beside a mapping key
 	}
 	for _, s := range seeds {
 		f.Add(s)

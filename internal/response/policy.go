@@ -10,6 +10,8 @@ import (
 	"strings"
 
 	"gopkg.in/yaml.v3"
+
+	"github.com/conor-sometimes/banken/internal/yamlsafe"
 )
 
 // Mode is the response mode. observe (the default) decides and records but
@@ -130,9 +132,7 @@ const devShmCarveOut = "/dev/shm"
 // hash.
 func ParsePolicy(data []byte) (Policy, error) {
 	var p Policy
-	dec := yaml.NewDecoder(strings.NewReader(string(data)))
-	dec.KnownFields(true)
-	if err := dec.Decode(&p); err != nil {
+	if err := yamlsafe.UnmarshalStrict(data, &p); err != nil {
 		return Policy{}, fmt.Errorf("response: parse policy: %w", err)
 	}
 	p.applyDefaults()

@@ -13,6 +13,8 @@ import (
 	"strings"
 
 	"gopkg.in/yaml.v3"
+
+	"github.com/conor-sometimes/banken/internal/yamlsafe"
 )
 
 // RuleError pairs a rule file with why it could not be loaded.
@@ -168,7 +170,7 @@ func Compile(data []byte) (*Rule, error) {
 // and field aliases against a custom table.
 func compile(data []byte, p *pipeline) (*Rule, error) {
 	var raw rawRule
-	if err := yaml.Unmarshal(data, &raw); err != nil {
+	if err := yamlsafe.Unmarshal(data, &raw); err != nil {
 		return nil, fmt.Errorf("invalid YAML: %w", err)
 	}
 	if len(raw.Detection) == 0 {
