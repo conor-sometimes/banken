@@ -8,6 +8,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
 
   # .github/workflows/*.yml action pins (actions/checkout, setup-go,
   # setup-just) -- a different ecosystem from gomod. Does NOT cover the
@@ -18,6 +20,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     # every github/codeql-action step must be on the same version (init, autobuild, analyze and
     # upload-sarif); bumped one at a time, each PR fails CodeQL with a version mismatch.
     groups:
