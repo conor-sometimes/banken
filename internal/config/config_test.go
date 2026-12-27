@@ -119,3 +119,14 @@ func TestAutoDetectSkipsADirectory(t *testing.T) {
 		t.Fatalf("a directory candidate should be skipped, got %+v", got)
 	}
 }
+
+// This input makes yaml.v3 panic; Load must return an error instead.
+func TestLoadYAMLPanicIsAnError(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "banken.yml")
+	if err := os.WriteFile(path, []byte("<<:\n? 0:"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(path); err == nil {
+		t.Fatal("Load accepted malformed YAML")
+	}
+}
